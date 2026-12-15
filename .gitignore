@@ -1,0 +1,8 @@
+/bin/
+/dist/
+/fimwatch
+/fimwatch.exe
+*.test
+*.out
+coverage.*
+.DS_Store
