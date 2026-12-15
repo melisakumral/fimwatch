@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <title>fimwatch</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="shell">
+    <aside class="side">
+      <a class="brand" href="#/overview" aria-label="fimwatch overview">
+        <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+          <circle cx="20" cy="20" r="17" class="bm-ring"/>
+          <circle cx="20" cy="20" r="10.5" class="bm-ring bm-inner"/>
+          <path d="M20 20 L20 3 A17 17 0 0 1 34.7 11.5 Z" class="bm-sweep"/>
+          <path d="M20 20 V29 M20 24 H13 V31 M20 24 H27 V33" class="bm-tree"/>
+          <circle cx="27" cy="33" r="2.6" class="bm-hit"/>
+          <circle cx="20" cy="20" r="2.4" class="bm-core"/>
+        </svg>
+        <span class="brand-word">fim<b>watch</b></span>
+      </a>
+      <nav class="nav" aria-label="Pages">
+        <a href="#/overview" data-page="overview">
+          <svg viewBox="0 0 24 24"><path d="M3 13h8V3H3zM13 21h8V11h-8zM3 21h8v-6H3zM13 3v6h8V3z"/></svg>
+          <span>Overview</span>
+        </a>
+        <a href="#/tree" data-page="tree">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><path d="M12 12 L18.4 5.6"/><circle cx="16.5" cy="15.5" r="1.4" class="fill"/></svg>
+          <span>Live tree</span>
+          <em class="nav-badge" id="nav-live">live</em>
+        </a>
+        <a href="#/changes" data-page="changes">
+          <svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h7"/><circle cx="18" cy="16" r="3"/><path d="M20.2 18.2 22 20"/></svg>
+          <span>Changes</span>
+          <em class="nav-count" id="nav-changes">0</em>
+        </a>
+        <a href="#/baselines" data-page="baselines">
+          <svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 4.4 3.4 8.3 8 9 4.6-.7 8-4.6 8-9V6z"/><path d="m8.5 12 2.4 2.4 4.6-4.8"/></svg>
+          <span>Baselines</span>
+        </a>
+        <a href="#/settings" data-page="settings">
+          <svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2.2"/><circle cx="10" cy="17" r="2.2"/></svg>
+          <span>Settings</span>
+        </a>
+        <a href="#/about" data-page="about">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></svg>
+          <span>About</span>
+        </a>
+      </nav>
+      <div class="side-foot">
+        <div class="scanline-card">
+          <div class="sl-row"><span class="dot" id="live-dot"></span><span id="live-label">connecting</span></div>
+          <div class="sl-meta"><span id="side-cycle">cycle -</span><span id="side-ago">-</span></div>
+          <div class="sl-bar"><i id="side-progress"></i></div>
+        </div>
+        <button class="theme-btn" id="theme-btn" type="button" aria-label="Toggle theme">
+          <svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg>
+          <span>Theme</span>
+        </button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="top">
+        <div>
+          <p class="eyebrow" id="page-eyebrow">integrity monitor</p>
+          <h1 id="page-title">Overview</h1>
+        </div>
+        <div class="top-actions">
+          <span class="demo-pill" id="demo-pill" hidden>demo tree</span>
+          <span class="seal-pill" id="seal-pill"><svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 4.4 3.4 8.3 8 9 4.6-.7 8-4.6 8-9V6z"/></svg><span>baseline verified</span></span>
+          <button class="btn" id="scan-btn" type="button">
+            <svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5"/></svg>
+            Scan now
+          </button>
+        </div>
+      </header>
+
+      <section class="page" id="page-overview" data-title="Overview" data-eyebrow="integrity monitor"></section>
+      <section class="page" id="page-tree" data-title="Live tree" data-eyebrow="radar view of the watched trees"></section>
+      <section class="page" id="page-changes" data-title="Changes" data-eyebrow="drift from the signed baseline"></section>
+      <section class="page" id="page-baselines" data-title="Baselines" data-eyebrow="signed reference fingerprints"></section>
+      <section class="page" id="page-settings" data-title="Settings" data-eyebrow="scan schedule and display"></section>
+      <section class="page" id="page-about" data-title="About" data-eyebrow="what fimwatch does"></section>
+
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    </main>
+  </div>
+  <div class="tip" id="tip" role="tooltip"></div>
+  <script src="charts.js"></script>
+  <script src="tree.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
