@@ -51,7 +51,7 @@ var (
 		{"sudoers", 0o666, "sudoers made writable"},
 		{"ssh/ssh_host_ed25519_key", 0o644, "host key readable"},
 		{"ssl/private/example.com.key", 0o644, "TLS key readable"},
-		{"profile.d/locale.sh", 0o4755, "setuid bit set"},
+		{"profile.d/locale.sh", 0o755 | fs.ModeSetuid, "setuid bit set"},
 	}
 )
 

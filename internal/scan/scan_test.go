@@ -168,7 +168,7 @@ func TestModeRecorded(t *testing.T) {
 	}
 	dir, roots := tree(t)
 	p := filepath.Join(dir, "hosts")
-	if err := os.Chmod(p, 0o4755); err != nil {
+	if err := os.Chmod(p, 0o755|os.ModeSetuid); err != nil {
 		t.Fatal(err)
 	}
 	snap := Scan(roots, Options{})
